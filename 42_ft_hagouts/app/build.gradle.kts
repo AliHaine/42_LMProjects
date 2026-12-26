@@ -9,7 +9,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.ft_hangouts"
+        applicationId = "com.ayagmur.ft_hangouts"
         minSdk = 28
         targetSdk = 37
         versionCode = 1
