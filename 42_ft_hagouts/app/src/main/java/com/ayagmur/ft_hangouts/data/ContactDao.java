@@ -26,7 +26,7 @@ public class ContactDao {
         id = writableDb.insert(DatabaseHelper.TABLE_CONTACTS, null, createContentValues(contact));
         if (id < 0) {
             android.util.Log.e("ContactDao", "Failed to insert contact");
-            return 1L;
+            return -1L;
         }
 
         contact.setId(id);
