@@ -10,12 +10,11 @@ import android.os.Bundle;
 import android.telephony.SmsManager;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ListView;
 
 import androidx.appcompat.app.ActionBar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.ayagmur.ft_hangouts.R;
 import com.ayagmur.ft_hangouts.data.ContactDao;
@@ -35,7 +34,7 @@ public class MessageActivity extends BaseActivity {
     private ContactDao contactDao;
     private MessageDao messageDao;
     private MessageAdapter adapter;
-    private RecyclerView rvMessages;
+    private ListView messagesList;
     private EditText etMessage;
 
     private final BroadcastReceiver smsReceiver = new BroadcastReceiver() {
@@ -64,16 +63,12 @@ public class MessageActivity extends BaseActivity {
             setTitle(contact.getDisplayName());
         }
 
-        rvMessages = findViewById(R.id.rvMessages);
+        messagesList = findViewById(R.id.messagesList);
         etMessage = findViewById(R.id.etMessage);
         ImageButton btnSend = findViewById(R.id.btnSend);
 
-        LinearLayoutManager lm = new LinearLayoutManager(this);
-        lm.setStackFromEnd(true);
-        rvMessages.setLayoutManager(lm);
-
         adapter = new MessageAdapter(new ArrayList<>());
-        rvMessages.setAdapter(adapter);
+        messagesList.setAdapter(adapter);
 
         btnSend.setOnClickListener(v -> sendSms());
         loadMessages();
@@ -108,7 +103,7 @@ public class MessageActivity extends BaseActivity {
         List<Message> list = messageDao.getAllFromContact(contact);
         adapter.setMessages(list);
         if (!list.isEmpty()) {
-            rvMessages.scrollToPosition(list.size() - 1);
+            messagesList.setSelection(list.size() - 1);
         }
     }
 

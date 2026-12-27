@@ -35,5 +35,4 @@ android {
 dependencies {
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
-    implementation(libs.recyclerview)
 }

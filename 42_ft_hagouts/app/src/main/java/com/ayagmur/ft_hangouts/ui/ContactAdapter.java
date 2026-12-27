@@ -9,12 +9,10 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.widget.BaseAdapter;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
-
-import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.ayagmur.ft_hangouts.R;
 import com.ayagmur.ft_hangouts.data.ContactDao;
@@ -23,7 +21,7 @@ import com.ayagmur.ft_hangouts.model.Contact;
 import java.util.List;
 import java.util.Locale;
 
-public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactViewHolder> {
+public class ContactAdapter extends BaseAdapter {
 
     private List<Contact> contacts;
 
@@ -36,16 +34,18 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
         notifyDataSetChanged();
     }
 
-    @NonNull
     @Override
-    public ContactViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_contact, parent, false);
-        return new ContactViewHolder(view);
-    }
-
-    @Override
-    public void onBindViewHolder(@NonNull ContactViewHolder holder, int position) {
-        Contact contact = contacts.get(position);
+    public View getView(int position, View convertView, ViewGroup parent) {
+        View row = convertView;
+        ContactViewHolder holder;
+        if (row == null) {
+            row = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_contact, parent, false);
+            holder = new ContactViewHolder(row);
+            row.setTag(holder);
+        } else {
+            holder = (ContactViewHolder) row.getTag();
+        }
+        Contact contact = getItem(position);
 
         String displayName = (contact.getLastName().toUpperCase(Locale.getDefault())
                 + " " + contact.getFirstName()).trim();
@@ -62,7 +62,7 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
 
         bindAvatar(holder.ivAvatar, contact.getPhotoPath());
 
-        holder.itemView.setOnClickListener(v -> {
+        row.setOnClickListener(v -> {
             Context context = v.getContext();
             Intent intent = new Intent(context, MessageActivity.class);
             intent.putExtra(ContactActivity.EXTRA_CONTACT_ID, contact.getId());
@@ -82,20 +82,36 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
                     .setTitle(R.string.delete_contact_title)
                     .setMessage(R.string.delete_contact_message)
                     .setPositiveButton(R.string.action_delete, (d, w) -> {
-                        ContactDao dao = new ContactDao(context); // ou passé au constructeur
+                        ContactDao dao = new ContactDao(context);
                         if (dao.delete(contact.getId()) > 0) {
-                            contacts.remove(holder.getBindingAdapterPosition());
-                            notifyItemRemoved(holder.getBindingAdapterPosition());
+                            updateContacts(dao.getAll());
                         }
                     })
                     .setNegativeButton(android.R.string.cancel, null)
                     .show();
         });
+
+        return row;
     }
 
     @Override
-    public int getItemCount() {
-        return contacts != null ? contacts.size() : 0;
+    public int getCount() {
+        return contacts.size();
+    }
+
+    @Override
+    public Contact getItem(int position) {
+        return contacts.get(position);
+    }
+
+    @Override
+    public long getItemId(int position) {
+        return getItem(position).getId();
+    }
+
+    @Override
+    public boolean hasStableIds() {
+        return true;
     }
 
     private void bindAvatar(ImageView ivAvatar, String photoPath) {
@@ -124,7 +140,7 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
         return BitmapFactory.decodeFile(path, options);
     }
 
-    static class ContactViewHolder extends RecyclerView.ViewHolder {
+    private static class ContactViewHolder {
         ImageView ivAvatar;
         TextView tvName;
         TextView tvPhone;
@@ -132,8 +148,7 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
         ImageButton btnDelete;
         ImageButton btnEdit;
 
-        ContactViewHolder(@NonNull View itemView) {
-            super(itemView);
+        ContactViewHolder(View itemView) {
             ivAvatar = itemView.findViewById(R.id.ivAvatar);
             tvName = itemView.findViewById(R.id.tvContactName);
             tvPhone = itemView.findViewById(R.id.tvContactPhone);

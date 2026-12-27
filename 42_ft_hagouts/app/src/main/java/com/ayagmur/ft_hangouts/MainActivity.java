@@ -11,12 +11,11 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.widget.ListView;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.content.ContextCompat;
-import androidx.recyclerview.widget.GridLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.ayagmur.ft_hangouts.data.ContactDao;
 import com.ayagmur.ft_hangouts.ui.BaseActivity;
@@ -26,7 +25,6 @@ import com.ayagmur.ft_hangouts.ui.MessageActivity;
 
 public class MainActivity extends BaseActivity {
 
-    private RecyclerView recyclerView;
     private ContactAdapter contactAdapter;
     private ContactDao contactDao;
     private static final String SMS_PERMISSION_REQUESTED = "receive_sms_permission_requested";
@@ -46,11 +44,9 @@ public class MainActivity extends BaseActivity {
         setContentView(R.layout.activity_main);
 
         this.contactDao = new ContactDao(this);
-        this.recyclerView = findViewById(R.id.recyclerContacts);
-        recyclerView.setLayoutManager(new GridLayoutManager(this, 1));
-
+        ListView contactsList = findViewById(R.id.contactsList);
         this.contactAdapter = new ContactAdapter(this.contactDao.getAll());
-        this.recyclerView.setAdapter(this.contactAdapter);
+        contactsList.setAdapter(this.contactAdapter);
         requestReceiveSmsIfNeeded();
     }
 

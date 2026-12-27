@@ -6,11 +6,9 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.BaseAdapter;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-
-import androidx.annotation.NonNull;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.ayagmur.ft_hangouts.R;
 import com.ayagmur.ft_hangouts.model.Message;
@@ -20,7 +18,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageViewHolder> {
+public class MessageAdapter extends BaseAdapter {
 
     private List<Message> messages;
     private final SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm", Locale.getDefault());
@@ -34,17 +32,18 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
         notifyDataSetChanged();
     }
 
-    @NonNull
     @Override
-    public MessageViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_message, parent, false);
-        return new MessageViewHolder(view);
-    }
-
-    @Override
-    public void onBindViewHolder(@NonNull MessageViewHolder holder, int position) {
-        Message msg = messages.get(position);
+    public View getView(int position, View convertView, ViewGroup parent) {
+        View row = convertView;
+        MessageViewHolder holder;
+        if (row == null) {
+            row = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_message, parent, false);
+            holder = new MessageViewHolder(row);
+            row.setTag(holder);
+        } else {
+            holder = (MessageViewHolder) row.getTag();
+        }
+        Message msg = getItem(position);
         boolean isOut = msg.isSent();
 
         holder.tvBody.setText(msg.getBody());
@@ -57,20 +56,30 @@ public class MessageAdapter extends RecyclerView.Adapter<MessageAdapter.MessageV
         bubble.setColor(isOut ? Color.parseColor("#2563EB") : Color.parseColor("#E5E7EB"));
         holder.tvBody.setBackground(bubble);
         holder.tvBody.setTextColor(isOut ? Color.WHITE : Color.BLACK);
+        return row;
     }
 
     @Override
-    public int getItemCount() {
-        return messages != null ? messages.size() : 0;
+    public int getCount() {
+        return messages.size();
     }
 
-    static class MessageViewHolder extends RecyclerView.ViewHolder {
+    @Override
+    public Message getItem(int position) {
+        return messages.get(position);
+    }
+
+    @Override
+    public long getItemId(int position) {
+        return position;
+    }
+
+    private static class MessageViewHolder {
         LinearLayout row;
         TextView tvBody;
         TextView tvTime;
 
-        MessageViewHolder(@NonNull View itemView) {
-            super(itemView);
+        MessageViewHolder(View itemView) {
             row = itemView.findViewById(R.id.messageRow);
             tvBody = itemView.findViewById(R.id.tvMessageBody);
             tvTime = itemView.findViewById(R.id.tvMessageTime);
