@@ -9,6 +9,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -16,6 +17,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ayagmur.ft_hangouts.R;
+import com.ayagmur.ft_hangouts.data.ContactDao;
 import com.ayagmur.ft_hangouts.model.Contact;
 
 import java.util.List;
@@ -66,6 +68,22 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
             intent.putExtra(ContactActivity.EXTRA_CONTACT_ID, contact.getId());
             context.startActivity(intent);
         });
+
+        holder.btnDelete.setOnClickListener(v -> {
+            Context context = v.getContext();
+            new androidx.appcompat.app.AlertDialog.Builder(context)
+                    .setTitle(R.string.delete_contact_title)
+                    .setMessage(R.string.delete_contact_message)
+                    .setPositiveButton(R.string.action_delete, (d, w) -> {
+                        ContactDao dao = new ContactDao(context); // ou passé au constructeur
+                        if (dao.delete(contact.getId()) > 0) {
+                            contacts.remove(holder.getBindingAdapterPosition());
+                            notifyItemRemoved(holder.getBindingAdapterPosition());
+                        }
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        });
     }
 
     @Override
@@ -104,6 +122,7 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
         TextView tvName;
         TextView tvPhone;
         TextView tvNote;
+        ImageButton btnDelete;
 
         ContactViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -111,6 +130,7 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
             tvName = itemView.findViewById(R.id.tvContactName);
             tvPhone = itemView.findViewById(R.id.tvContactPhone);
             tvNote = itemView.findViewById(R.id.tvLastMessage);
+            btnDelete = itemView.findViewById(R.id.btnDeleteContact);
 
             ivAvatar.setClipToOutline(true);
             ivAvatar.setOutlineProvider(new ViewOutlineProvider() {

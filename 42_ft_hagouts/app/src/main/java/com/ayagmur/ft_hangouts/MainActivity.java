@@ -5,13 +5,11 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.widget.Toast;
 
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.ayagmur.ft_hangouts.data.ContactDao;
-import com.ayagmur.ft_hangouts.model.Contact;
 import com.ayagmur.ft_hangouts.ui.BaseActivity;
 import com.ayagmur.ft_hangouts.ui.ContactActivity;
 import com.ayagmur.ft_hangouts.ui.ContactAdapter;
