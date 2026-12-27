@@ -1,17 +1,17 @@
 package com.ayagmur.ft_hangouts.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
-
+import com.ayagmur.ft_hangouts.MainActivity;
 import com.ayagmur.ft_hangouts.R;
 import com.ayagmur.ft_hangouts.data.ContactDao;
 import com.ayagmur.ft_hangouts.model.Contact;
 
-public class ContactActivity extends AppCompatActivity {
+public class ContactActivity extends BaseActivity {
 
     public static final String EXTRA_CONTACT_ID = "contact_id";
 
@@ -37,7 +37,8 @@ public class ContactActivity extends AppCompatActivity {
         etPhone = findViewById(R.id.etPhone);
         etEmail = findViewById(R.id.etEmail);
         etNotes = findViewById(R.id.etNotes);
-        Button btnSave = findViewById(R.id.btnAdd);
+        Button btnSave = findViewById(R.id.btnEdit);
+        Button btnReturn = findViewById(R.id.btnReturn);
 
         contactId = getIntent().getLongExtra(EXTRA_CONTACT_ID, -1);
         if (contactId != -1) {
@@ -53,6 +54,12 @@ public class ContactActivity extends AppCompatActivity {
         }
 
         btnSave.setOnClickListener(v -> save());
+        btnReturn.setOnClickListener(v -> {
+            Intent intent = new Intent(this, MainActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+            finish();
+        });
     }
 
     private void save() {

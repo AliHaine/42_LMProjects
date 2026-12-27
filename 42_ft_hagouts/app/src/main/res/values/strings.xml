@@ -13,6 +13,7 @@
     <string name="action_edit">Edit</string>
     <string name="action_delete">Delete</string>
     <string name="action_call">Call</string>
+    <string name="action_return">Return</string>
 
     <string name="hint_message">Message</string>
     <string name="action_send">Send</string>

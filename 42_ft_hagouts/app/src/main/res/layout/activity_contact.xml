@@ -7,18 +7,34 @@
     android:fitsSystemWindows="true">
 
     <Button
-        android:id="@+id/btnAdd"
-        android:layout_width="208dp"
-        android:layout_height="56dp"
-        tools:layout_editor_absoluteX="180dp"
-        tools:layout_editor_absoluteY="647dp" />
+        android:id="@+id/btnReturn"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="24dp"
+        android:backgroundTint="#E5E7EB"
+        android:text="@string/action_return"
+        android:textColor="#111827"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnEdit"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <Button
-        android:id="@+id/btnCancel"
-        android:layout_width="145dp"
-        android:layout_height="36dp"
-        tools:layout_editor_absoluteX="16dp"
-        tools:layout_editor_absoluteY="656dp" />
+        android:id="@+id/btnEdit"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="24dp"
+        android:backgroundTint="#2563EB"
+        android:text="@string/action_edit"
+        android:textColor="#FFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_weight="1"
+        app:layout_constraintStart_toEndOf="@id/btnReturn" />
 
     <EditText
         android:id="@+id/etFirstName"
