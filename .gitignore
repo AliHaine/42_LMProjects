@@ -1,0 +1,50 @@
+# IDE and local OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Java, Android, Gradle and Maven build outputs
+.gradle/
+build/
+target/
+out/
+local.properties
+.externalNativeBuild/
+.cxx/
+captures/
+*.class
+*.apk
+*.aab
+
+# C and CMake build outputs
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+*.o
+*.a
+a.out
+
+# Local dependency and cache directories
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Project outputs and local runtime data
+/42_avaj/sources.txt
+/42_avaj/simulation.txt
+/42_minitalk/client
+/42_minitalk/server
+/42_minitalk/client_bonus
+/42_minitalk/server_bonus
+/42_philosophers/philo/philo
+/42_philosophers/philo_bonus/philo_bonus
+/42_push_swap/push_swap
+/42_so_long/so_long
+/swingy/swingy.jar
+/42_security_pool/p1/counter.txt
+/42_security_pool/p1/ft_otp.key
