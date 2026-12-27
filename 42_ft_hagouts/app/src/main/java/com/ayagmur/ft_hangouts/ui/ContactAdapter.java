@@ -39,8 +39,7 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
     @NonNull
     @Override
     public ContactViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_contact, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_contact, parent, false);
         return new ContactViewHolder(view);
     }
 
@@ -62,12 +61,12 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
 
         bindAvatar(holder.ivAvatar, contact.getPhotoPath());
 
-        /*holder.itemView.setOnClickListener(v -> {
+        holder.itemView.setOnClickListener(v -> {
             Context context = v.getContext();
-            Intent intent = new Intent(context, ContactActivity.class);
+            Intent intent = new Intent(context, MessageActivity.class);
             intent.putExtra(ContactActivity.EXTRA_CONTACT_ID, contact.getId());
             context.startActivity(intent);
-        });*/
+        });
 
         holder.btnEdit.setOnClickListener(v -> {
             Context context = v.getContext();

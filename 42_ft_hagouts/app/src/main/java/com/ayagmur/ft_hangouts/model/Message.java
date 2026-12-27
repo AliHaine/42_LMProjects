@@ -1,7 +1,6 @@
 package com.ayagmur.ft_hangouts.model;
 
 public class Message {
-    private long id;
     private long contactId;
     private String body;
     private boolean sent;
@@ -9,16 +8,12 @@ public class Message {
 
     public Message() {}
 
-    public Message(long id, long contactId, String body, boolean sent, long timestamp) {
-        this.id = id;
+    public Message(long contactId, String body, boolean sent, long timestamp) {
         this.contactId = contactId;
         this.body = body;
         this.sent = sent;
         this.timestamp = timestamp;
     }
-
-    public long getId() { return id; }
-    public void setId(long id) { this.id = id; }
 
     public long getContactId() { return contactId; }
     public void setContactId(long contactId) { this.contactId = contactId; }

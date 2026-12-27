@@ -30,8 +30,6 @@ public class MessageDao {
             android.util.Log.e("MessageDao", "Failed to insert message");
             return -1L;
         }
-
-        message.setId(id);
         return id;
     }
 
@@ -98,7 +96,6 @@ public class MessageDao {
         int timestampIdx = cursor.getColumnIndexOrThrow(DatabaseHelper.COL_MSG_TIMESTAMP);
 
         return new Message(
-                cursor.getLong(idIdx),
                 cursor.getLong(contactIdIdx),
                 cursor.getString(bodyIdx),
                 cursor.getInt(isSentIdx) != 0,
