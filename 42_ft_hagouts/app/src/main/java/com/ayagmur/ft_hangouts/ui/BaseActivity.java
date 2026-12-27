@@ -1,20 +1,20 @@
 package com.ayagmur.ft_hangouts.ui;
 
+import android.app.ActionBar;
+import android.app.Activity;
+import android.content.BroadcastReceiver;
+import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
-import android.os.Bundle;
+import android.os.Build;
 import android.widget.Toast;
-
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.ActionBar;
-import androidx.appcompat.app.AppCompatActivity;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 
-public class BaseActivity extends AppCompatActivity {
+public class BaseActivity extends Activity {
     private static final String PREFS_NAME = "ft_hangouts_prefs";
     private static final String KEY_HEADER_COLOR = "header_color";
 
@@ -36,11 +36,19 @@ public class BaseActivity extends AppCompatActivity {
 
     protected void applyHeaderColor() {
         int color = getSavedHeaderColor();
-        ActionBar actionBar = getSupportActionBar();
+        ActionBar actionBar = getActionBar();
         if (actionBar != null) {
             actionBar.setBackgroundDrawable(new ColorDrawable(color));
         }
         getWindow().setStatusBarColor(color);
+    }
+
+    protected void registerInternalReceiver(BroadcastReceiver receiver, IntentFilter filter) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            registerReceiver(receiver, filter, RECEIVER_NOT_EXPORTED);
+        } else {
+            registerReceiver(receiver, filter, getPackageName() + ".permission.INTERNAL_BROADCAST", null);
+        }
     }
 
     @Override

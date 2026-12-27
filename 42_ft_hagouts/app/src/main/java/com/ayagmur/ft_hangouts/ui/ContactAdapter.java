@@ -1,5 +1,6 @@
 package com.ayagmur.ft_hangouts.ui;
 
+import android.app.AlertDialog;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -78,7 +79,7 @@ public class ContactAdapter extends BaseAdapter {
 
         holder.btnDelete.setOnClickListener(v -> {
             Context context = v.getContext();
-            new androidx.appcompat.app.AlertDialog.Builder(context)
+            new AlertDialog.Builder(context)
                     .setTitle(R.string.delete_contact_title)
                     .setMessage(R.string.delete_contact_message)
                     .setPositiveButton(R.string.action_delete, (d, w) -> {

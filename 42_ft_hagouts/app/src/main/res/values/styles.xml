@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppEditText" parent="Widget.AppCompat.EditText">
+    <style name="AppEditText" parent="@android:style/Widget.Material.Light.EditText">
         <item name="android:minHeight">48dp</item>
         <item name="android:paddingStart">12dp</item>
         <item name="android:paddingEnd">12dp</item>

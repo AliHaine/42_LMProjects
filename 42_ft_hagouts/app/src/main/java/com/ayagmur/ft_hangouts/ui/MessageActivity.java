@@ -1,6 +1,7 @@
 package com.ayagmur.ft_hangouts.ui;
 
 import android.Manifest;
+import android.app.ActionBar;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -11,10 +12,6 @@ import android.telephony.SmsManager;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ListView;
-
-import androidx.appcompat.app.ActionBar;
-import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
 
 import com.ayagmur.ft_hangouts.R;
 import com.ayagmur.ft_hangouts.data.ContactDao;
@@ -49,7 +46,7 @@ public class MessageActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_conversation);
 
-        ActionBar actionBar = getSupportActionBar();
+        ActionBar actionBar = getActionBar();
         if (actionBar != null) {
             actionBar.setDisplayHomeAsUpEnabled(true);
         }
@@ -75,7 +72,7 @@ public class MessageActivity extends BaseActivity {
     }
 
     @Override
-    public boolean onSupportNavigateUp() {
+    public boolean onNavigateUp() {
         finish();
         return true;
     }
@@ -84,12 +81,7 @@ public class MessageActivity extends BaseActivity {
     protected void onResume() {
         super.onResume();
         loadMessages();
-        ContextCompat.registerReceiver(
-                this,
-                smsReceiver,
-                new IntentFilter(ACTION_SMS_RECEIVED),
-                ContextCompat.RECEIVER_NOT_EXPORTED
-        );
+        registerInternalReceiver(smsReceiver, new IntentFilter(ACTION_SMS_RECEIVED));
     }
 
     @Override
@@ -112,9 +104,9 @@ public class MessageActivity extends BaseActivity {
         String body = etMessage.getText().toString().trim();
         if (body.isEmpty()) return;
 
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.SEND_SMS)
+        if (checkSelfPermission(Manifest.permission.SEND_SMS)
                 != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.SEND_SMS}, 101);
+            requestPermissions(new String[]{Manifest.permission.SEND_SMS}, 101);
             return;
         }
 

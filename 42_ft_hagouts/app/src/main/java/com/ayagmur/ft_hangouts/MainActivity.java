@@ -13,10 +13,6 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.ListView;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.core.content.ContextCompat;
-
 import com.ayagmur.ft_hangouts.data.ContactDao;
 import com.ayagmur.ft_hangouts.ui.BaseActivity;
 import com.ayagmur.ft_hangouts.ui.ContactActivity;
@@ -28,6 +24,7 @@ public class MainActivity extends BaseActivity {
     private ContactAdapter contactAdapter;
     private ContactDao contactDao;
     private static final String SMS_PERMISSION_REQUESTED = "receive_sms_permission_requested";
+    private static final int REQUEST_RECEIVE_SMS = 100;
 
     private final BroadcastReceiver smsReceiver = new BroadcastReceiver() {
         @Override
@@ -35,8 +32,6 @@ public class MainActivity extends BaseActivity {
             refreshContacts();
         }
     };
-
-    private final ActivityResultLauncher<String> requestReceiveSms = registerForActivityResult(new ActivityResultContracts.RequestPermission(), granted -> {});
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,9 +48,7 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onStart() {
         super.onStart();
-        ContextCompat.registerReceiver(this, smsReceiver,
-                new IntentFilter(MessageActivity.ACTION_SMS_RECEIVED),
-                ContextCompat.RECEIVER_NOT_EXPORTED);
+        registerInternalReceiver(smsReceiver, new IntentFilter(MessageActivity.ACTION_SMS_RECEIVED));
         refreshContacts();
     }
 
@@ -67,11 +60,11 @@ public class MainActivity extends BaseActivity {
 
     private void requestReceiveSmsIfNeeded() {
         SharedPreferences preferences = getPreferences(MODE_PRIVATE);
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECEIVE_SMS)
+        if (checkSelfPermission(Manifest.permission.RECEIVE_SMS)
                 != PackageManager.PERMISSION_GRANTED
                 && !preferences.getBoolean(SMS_PERMISSION_REQUESTED, false)) {
             preferences.edit().putBoolean(SMS_PERMISSION_REQUESTED, true).apply();
-            requestReceiveSms.launch(Manifest.permission.RECEIVE_SMS);
+            requestPermissions(new String[]{Manifest.permission.RECEIVE_SMS}, REQUEST_RECEIVE_SMS);
         }
     }
 

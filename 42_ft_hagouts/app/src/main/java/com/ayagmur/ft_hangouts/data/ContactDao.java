@@ -5,8 +5,6 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
-import androidx.annotation.NonNull;
-
 import com.ayagmur.ft_hangouts.model.Contact;
 
 import java.util.ArrayList;
@@ -33,7 +31,6 @@ public class ContactDao {
         return id;
     }
 
-    @NonNull
     private static ContentValues createContentValues(Contact contact) {
         ContentValues contentValues = new ContentValues();
         contentValues.put(DatabaseHelper.COL_FIRST_NAME, contact.getFirstName());

@@ -5,8 +5,6 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 
-import androidx.annotation.NonNull;
-
 import com.ayagmur.ft_hangouts.model.Contact;
 import com.ayagmur.ft_hangouts.model.Message;
 
@@ -33,7 +31,6 @@ public class MessageDao {
         return id;
     }
 
-    @NonNull
     private static ContentValues createContentValues(Message message) {
         ContentValues contentValues = new ContentValues();
         contentValues.put(DatabaseHelper.COL_MSG_CONTACT_ID, message.getContactId());
@@ -89,7 +86,6 @@ public class MessageDao {
     }
 
     private static Message fromCursor(Cursor cursor) {
-        int idIdx = cursor.getColumnIndexOrThrow(DatabaseHelper.COL_MSG_ID);
         int contactIdIdx = cursor.getColumnIndexOrThrow(DatabaseHelper.COL_MSG_CONTACT_ID);
         int bodyIdx = cursor.getColumnIndexOrThrow(DatabaseHelper.COL_MSG_BODY);
         int isSentIdx = cursor.getColumnIndexOrThrow(DatabaseHelper.COL_MSG_IS_SENT);
