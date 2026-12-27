@@ -1,8 +1,13 @@
 package com.ayagmur.ft_hangouts.ui;
 
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Outline;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -12,13 +17,20 @@ import com.ayagmur.ft_hangouts.R;
 import com.ayagmur.ft_hangouts.model.Contact;
 
 import java.util.List;
+import java.util.Locale;
 
 public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactViewHolder> {
 
     private List<Contact> contacts;
+    private final OnContactClickListener listener;
 
-    public ContactAdapter(List<Contact> contacts) {
+    public interface OnContactClickListener {
+        void onContactClick(Contact contact);
+    }
+
+    public ContactAdapter(List<Contact> contacts, OnContactClickListener listener) {
         this.contacts = contacts;
+        this.listener = listener;
     }
 
     public void updateContacts(List<Contact> newContacts) {
@@ -37,8 +49,26 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
     @Override
     public void onBindViewHolder(@NonNull ContactViewHolder holder, int position) {
         Contact contact = contacts.get(position);
-        holder.tvName.setText(contact.getDisplayName());
+
+        String displayName = contact.getLastName().toUpperCase(Locale.getDefault()) + " " + contact.getFirstName();
+        holder.tvName.setText(displayName);
         holder.tvPhone.setText(contact.getPhone());
+
+        String notes = contact.getNotes();
+        if (notes != null && !notes.isEmpty()) {
+            holder.tvNote.setVisibility(View.VISIBLE);
+            holder.tvNote.setText(notes);
+        } else {
+            holder.tvNote.setVisibility(View.GONE);
+        }
+
+        bindAvatar(holder.ivAvatar, contact.getPhotoPath());
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onContactClick(contact);
+            }
+        });
     }
 
     @Override
@@ -46,14 +76,52 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
         return contacts != null ? contacts.size() : 0;
     }
 
+    private void bindAvatar(ImageView ivAvatar, String photoPath) {
+        ivAvatar.setImageResource(android.R.drawable.ic_menu_myplaces);
+        if (photoPath == null || photoPath.isEmpty())
+            return;
+        Bitmap bitmap = decodeSampledBitmap(photoPath, 168, 168);
+        if (bitmap != null)
+            ivAvatar.setImageBitmap(bitmap);
+    }
+
+    private Bitmap decodeSampledBitmap(String path, int reqWidth, int reqHeight) {
+        BitmapFactory.Options options = new BitmapFactory.Options();
+        options.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(path, options);
+        if (options.outWidth <= 0 || options.outHeight <= 0)
+            return null;
+
+        int inSampleSize = 1;
+        while (options.outHeight / inSampleSize > reqHeight || options.outWidth / inSampleSize > reqWidth) {
+            inSampleSize *= 2;
+        }
+
+        options.inJustDecodeBounds = false;
+        options.inSampleSize = inSampleSize;
+        return BitmapFactory.decodeFile(path, options);
+    }
+
     static class ContactViewHolder extends RecyclerView.ViewHolder {
+        ImageView ivAvatar;
         TextView tvName;
         TextView tvPhone;
+        TextView tvNote;
 
         ContactViewHolder(@NonNull View itemView) {
             super(itemView);
+            ivAvatar = itemView.findViewById(R.id.ivAvatar);
             tvName = itemView.findViewById(R.id.tvContactName);
             tvPhone = itemView.findViewById(R.id.tvContactPhone);
+            tvNote = itemView.findViewById(R.id.tvLastMessage);
+
+            ivAvatar.setClipToOutline(true);
+            ivAvatar.setOutlineProvider(new ViewOutlineProvider() {
+                @Override
+                public void getOutline(View view, Outline outline) {
+                    outline.setOval(0, 0, view.getWidth(), view.getHeight());
+                }
+            });
         }
     }
 }
