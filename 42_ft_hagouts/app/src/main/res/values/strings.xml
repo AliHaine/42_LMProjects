@@ -1,3 +1,25 @@
 <resources>
     <string name="app_name">ft_hangouts</string>
+
+    <string name="hint_first_name">First name</string>
+    <string name="hint_last_name">Last name</string>
+    <string name="hint_phone">Phone number</string>
+    <string name="hint_email">Email</string>
+    <string name="hint_address">Address</string>
+    <string name="hint_notes">Notes</string>
+
+    <string name="action_add">Add</string>
+    <string name="action_save">Save</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_call">Call</string>
+
+    <string name="hint_message">Message</string>
+    <string name="action_send">Send</string>
+
+    <string name="pref_header_color">Header color</string>
+    <string name="toast_last_background">Last in background: %1$s</string>
+
+    <string name="error_insert_failed">Failed to save contact</string>
+    <string name="error_required_contact_fields">First name, last name, and phone number are required</string>
 </resources>
