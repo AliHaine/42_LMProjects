@@ -1,12 +1,12 @@
 package com.ayagmur.ft_hangouts.ui;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import com.ayagmur.ft_hangouts.MainActivity;
+import androidx.appcompat.app.ActionBar;
+
 import com.ayagmur.ft_hangouts.R;
 import com.ayagmur.ft_hangouts.data.ContactDao;
 import com.ayagmur.ft_hangouts.model.Contact;
@@ -30,6 +30,11 @@ public class ContactActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_contact);
 
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            actionBar.setDisplayHomeAsUpEnabled(true);
+        }
+
         contactDao = new ContactDao(this);
 
         etFirstName = findViewById(R.id.etFirstName);
@@ -37,8 +42,7 @@ public class ContactActivity extends BaseActivity {
         etPhone = findViewById(R.id.etPhone);
         etEmail = findViewById(R.id.etEmail);
         etNotes = findViewById(R.id.etNotes);
-        Button btnSubmit = findViewById(R.id.btnSubmit);;
-        Button btnReturn = findViewById(R.id.btnReturn);
+        Button btnSubmit = findViewById(R.id.btnSubmit);
 
         contactId = getIntent().getLongExtra(EXTRA_CONTACT_ID, -1);
         if (contactId != -1) {
@@ -54,12 +58,6 @@ public class ContactActivity extends BaseActivity {
             }
         } else
             btnSubmit.setText(R.string.action_add);
-
-        btnReturn.setOnClickListener(v -> {
-                    Intent intent = new Intent(this, MainActivity.class);
-                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                    startActivity(intent);
-        });
 
         btnSubmit.setOnClickListener(v -> {
             String firstName = etFirstName.getText().toString().trim();
@@ -85,5 +83,11 @@ public class ContactActivity extends BaseActivity {
 
             finish();
         });
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 }

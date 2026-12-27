@@ -11,6 +11,7 @@ import android.telephony.SmsManager;
 import android.widget.EditText;
 import android.widget.ImageButton;
 
+import androidx.appcompat.app.ActionBar;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -49,6 +50,11 @@ public class MessageActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_conversation);
 
+        ActionBar actionBar = getSupportActionBar();
+        if (actionBar != null) {
+            actionBar.setDisplayHomeAsUpEnabled(true);
+        }
+
         contactId = getIntent().getLongExtra(ContactActivity.EXTRA_CONTACT_ID, -1);
         contactDao = new ContactDao(this);
         messageDao = new MessageDao(this);
@@ -71,6 +77,12 @@ public class MessageActivity extends BaseActivity {
 
         btnSend.setOnClickListener(v -> sendSms());
         loadMessages();
+    }
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        finish();
+        return true;
     }
 
     @Override
