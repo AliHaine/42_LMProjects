@@ -1,5 +1,7 @@
 package com.ayagmur.ft_hangouts.ui;
 
+import android.content.Context;
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Outline;
@@ -22,15 +24,9 @@ import java.util.Locale;
 public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactViewHolder> {
 
     private List<Contact> contacts;
-    private final OnContactClickListener listener;
 
-    public interface OnContactClickListener {
-        void onContactClick(Contact contact);
-    }
-
-    public ContactAdapter(List<Contact> contacts, OnContactClickListener listener) {
+    public ContactAdapter(List<Contact> contacts) {
         this.contacts = contacts;
-        this.listener = listener;
     }
 
     public void updateContacts(List<Contact> newContacts) {
@@ -65,9 +61,10 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
         bindAvatar(holder.ivAvatar, contact.getPhotoPath());
 
         holder.itemView.setOnClickListener(v -> {
-            if (listener != null) {
-                listener.onContactClick(contact);
-            }
+            Context context = v.getContext();
+            Intent intent = new Intent(context, ContactActivity.class);
+            intent.putExtra(ContactActivity.EXTRA_CONTACT_ID, contact.getId());
+            context.startActivity(intent);
         });
     }
 

@@ -28,8 +28,8 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String CREATE_TABLE_CONTACTS =
             "CREATE TABLE " + TABLE_CONTACTS + " (" +
                     COL_CONTACT_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
-                    COL_FIRST_NAME + " TEXT, " +
-                    COL_LAST_NAME + " TEXT, " +
+                    COL_FIRST_NAME + " TEXT NOT NULL, " +
+                    COL_LAST_NAME + " TEXT NOT NULL, " +
                     COL_PHONE + " TEXT NOT NULL, " +
                     COL_EMAIL + " TEXT, " +
                     COL_NOTES + " TEXT, " +
