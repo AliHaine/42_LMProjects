@@ -62,7 +62,14 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
 
         bindAvatar(holder.ivAvatar, contact.getPhotoPath());
 
-        holder.itemView.setOnClickListener(v -> {
+        /*holder.itemView.setOnClickListener(v -> {
+            Context context = v.getContext();
+            Intent intent = new Intent(context, ContactActivity.class);
+            intent.putExtra(ContactActivity.EXTRA_CONTACT_ID, contact.getId());
+            context.startActivity(intent);
+        });*/
+
+        holder.btnEdit.setOnClickListener(v -> {
             Context context = v.getContext();
             Intent intent = new Intent(context, ContactActivity.class);
             intent.putExtra(ContactActivity.EXTRA_CONTACT_ID, contact.getId());
@@ -123,6 +130,7 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
         TextView tvPhone;
         TextView tvNote;
         ImageButton btnDelete;
+        ImageButton btnEdit;
 
         ContactViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -131,6 +139,7 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
             tvPhone = itemView.findViewById(R.id.tvContactPhone);
             tvNote = itemView.findViewById(R.id.tvLastMessage);
             btnDelete = itemView.findViewById(R.id.btnDeleteContact);
+            btnEdit = itemView.findViewById(R.id.btnEditContact);
 
             ivAvatar.setClipToOutline(true);
             ivAvatar.setOutlineProvider(new ViewOutlineProvider() {

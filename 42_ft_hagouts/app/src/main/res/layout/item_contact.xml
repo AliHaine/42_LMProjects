@@ -27,7 +27,7 @@
         android:maxLines="1"
         android:textSize="16sp"
         android:textStyle="bold"
-        app:layout_constraintEnd_toStartOf="@id/btnDeleteContact"
+        app:layout_constraintEnd_toStartOf="@id/btnEditContact"
         app:layout_constraintStart_toEndOf="@id/ivAvatar"
         app:layout_constraintTop_toTopOf="@id/ivAvatar"
         tools:text="DUPONT Jean" />
@@ -41,7 +41,7 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:textSize="13sp"
-        app:layout_constraintEnd_toStartOf="@id/btnDeleteContact"
+        app:layout_constraintEnd_toStartOf="@id/btnEditContact"
         app:layout_constraintStart_toStartOf="@id/tvContactName"
         app:layout_constraintTop_toBottomOf="@id/tvContactName"
         tools:text="+33 6 12 34 56 78" />
@@ -56,16 +56,27 @@
         android:maxLines="1"
         android:textSize="14sp"
         app:layout_constraintBottom_toBottomOf="@id/ivAvatar"
-        app:layout_constraintEnd_toStartOf="@id/btnDeleteContact"
+        app:layout_constraintEnd_toStartOf="@id/btnEditContact"
         app:layout_constraintStart_toStartOf="@id/tvContactName"
         app:layout_constraintTop_toBottomOf="@id/tvContactPhone"
         tools:text="Dernier message..." />
 
     <ImageButton
+        android:id="@+id/btnEditContact"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/action_edit"
+        android:src="@android:drawable/ic_menu_edit"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnDeleteContact"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
         android:id="@+id/btnDeleteContact"
         android:layout_width="40dp"
         android:layout_height="40dp"
-        android:background="?attr/selectableItemBackgroundBorderless"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
         android:contentDescription="@string/action_delete"
         android:src="@android:drawable/ic_menu_close_clear_cancel"
         app:layout_constraintBottom_toBottomOf="parent"
