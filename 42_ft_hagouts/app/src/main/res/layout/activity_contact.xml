@@ -17,19 +17,19 @@
         android:text="@string/action_return"
         android:textColor="#111827"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@id/btnEdit"
+        app:layout_constraintEnd_toStartOf="@id/btnSubmit"
         app:layout_constraintHorizontal_weight="1"
         app:layout_constraintStart_toStartOf="parent" />
 
     <Button
-        android:id="@+id/btnEdit"
+        android:id="@+id/btnSubmit"
         android:layout_width="0dp"
         android:layout_height="56dp"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="24dp"
         android:backgroundTint="#2563EB"
-        android:text="@string/action_edit"
+        android:text="@string/action_add"
         android:textColor="#FFFFFF"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

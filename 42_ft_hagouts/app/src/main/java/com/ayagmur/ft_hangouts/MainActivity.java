@@ -1,5 +1,6 @@
 package com.ayagmur.ft_hangouts;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Menu;
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.ayagmur.ft_hangouts.data.ContactDao;
 import com.ayagmur.ft_hangouts.model.Contact;
 import com.ayagmur.ft_hangouts.ui.BaseActivity;
+import com.ayagmur.ft_hangouts.ui.ContactActivity;
 import com.ayagmur.ft_hangouts.ui.ContactAdapter;
 
 public class MainActivity extends BaseActivity {
@@ -67,9 +69,8 @@ public class MainActivity extends BaseActivity {
                 saveHeaderColor(Color.parseColor("#2E7D32"));
                 return true;
             case 4:
-                long id = contactDao.insert(new Contact(0, "A", "b", "C", "D", "E", "F"));
-                refreshContacts();
-                Toast.makeText(this, id != -1 ? "Ajouté (#" + id + ")" : "Échec insertion", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(this, ContactActivity.class);
+                startActivity(intent);
                 return true;
             default:
                 return super.onOptionsItemSelected(item);

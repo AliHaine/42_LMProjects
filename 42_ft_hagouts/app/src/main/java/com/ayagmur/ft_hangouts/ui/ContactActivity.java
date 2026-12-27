@@ -37,11 +37,12 @@ public class ContactActivity extends BaseActivity {
         etPhone = findViewById(R.id.etPhone);
         etEmail = findViewById(R.id.etEmail);
         etNotes = findViewById(R.id.etNotes);
-        Button btnSave = findViewById(R.id.btnEdit);
+        Button btnSubmit = findViewById(R.id.btnSubmit);;
         Button btnReturn = findViewById(R.id.btnReturn);
 
         contactId = getIntent().getLongExtra(EXTRA_CONTACT_ID, -1);
         if (contactId != -1) {
+            btnSubmit.setText(R.string.action_edit);
             Contact existing = contactDao.getById(contactId);
             if (existing != null) {
                 etFirstName.setText(existing.getFirstName());
@@ -51,39 +52,38 @@ public class ContactActivity extends BaseActivity {
                 etNotes.setText(existing.getNotes());
                 photoPath = existing.getPhotoPath() != null ? existing.getPhotoPath() : "";
             }
-        }
+        } else
+            btnSubmit.setText(R.string.action_add);
 
-        btnSave.setOnClickListener(v -> save());
         btnReturn.setOnClickListener(v -> {
-            Intent intent = new Intent(this, MainActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(intent);
-            finish();
+                    Intent intent = new Intent(this, MainActivity.class);
+                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
         });
-    }
 
-    private void save() {
-        String firstName = etFirstName.getText().toString().trim();
-        String lastName = etLastName.getText().toString().trim();
-        String phone = etPhone.getText().toString().trim();
-        String email = etEmail.getText().toString().trim();
-        String notes = etNotes.getText().toString().trim();
+        btnSubmit.setOnClickListener(v -> {
+            String firstName = etFirstName.getText().toString().trim();
+            String lastName = etLastName.getText().toString().trim();
+            String phone = etPhone.getText().toString().trim();
+            String email = etEmail.getText().toString().trim();
+            String notes = etNotes.getText().toString().trim();
 
-        if (firstName.isEmpty() || lastName.isEmpty() || phone.isEmpty()) {
-            Toast.makeText(this, R.string.error_required_contact_fields, Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        if (contactId == -1) {
-            long id = contactDao.insert(new Contact(0, firstName, lastName, phone, email, notes, photoPath));
-            if (id == -1) {
-                Toast.makeText(this, R.string.error_insert_failed, Toast.LENGTH_SHORT).show();
+            if (firstName.isEmpty() || lastName.isEmpty() || phone.isEmpty()) {
+                Toast.makeText(this, R.string.error_required_contact_fields, Toast.LENGTH_SHORT).show();
                 return;
             }
-        } else {
-            contactDao.update(new Contact(contactId, firstName, lastName, phone, email, notes, photoPath));
-        }
 
-        finish();
+            if (contactId == -1) {
+                long id = contactDao.insert(new Contact(0, firstName, lastName, phone, email, notes, photoPath));
+                if (id == -1) {
+                    Toast.makeText(this, R.string.error_insert_failed, Toast.LENGTH_SHORT).show();
+                    return;
+                }
+            } else {
+                contactDao.update(new Contact(contactId, firstName, lastName, phone, email, notes, photoPath));
+            }
+
+            finish();
+        });
     }
 }
