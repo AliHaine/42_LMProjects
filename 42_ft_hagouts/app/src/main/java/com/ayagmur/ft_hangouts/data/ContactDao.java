@@ -80,7 +80,7 @@ public class ContactDao {
     public Contact findByPhone(String phone) {
         final SQLiteDatabase readableDb = this.databaseHelper.getReadableDatabase();
 
-        if (phone == null) return null;
+        if (phone == null || phone.isEmpty()) return null;
 
         try (Cursor cursor = readableDb.rawQuery(
                 "SELECT * FROM " + DatabaseHelper.TABLE_CONTACTS +
@@ -89,6 +89,16 @@ public class ContactDao {
         )) {
             if (cursor.moveToFirst())
                 return fromCursor(cursor);
+        }
+
+        String formattedPhone = phone.replace(" ", "");
+        if (formattedPhone.isEmpty()) return null;
+
+        for (Contact contact : getAll()) {
+            String formattedContactPhone = contact.getPhone().replace(" ", "");
+            if (formattedPhone.equals(formattedContactPhone)) {
+                return contact;
+            }
         }
         return null;
     }

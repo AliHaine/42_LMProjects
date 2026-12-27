@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.provider.Telephony;
 import android.telephony.SmsMessage;
+import android.text.TextUtils;
 
 import com.ayagmur.ft_hangouts.model.Contact;
 import com.ayagmur.ft_hangouts.model.Message;
@@ -19,21 +20,30 @@ public class SmsReceiver extends BroadcastReceiver {
         }
 
         SmsMessage[] msgs = Telephony.Sms.Intents.getMessagesFromIntent(intent);
-        if (msgs == null || msgs.length == 0) return;
+        if (msgs == null || msgs.length == 0 || msgs[0] == null) return;
 
         String sender = msgs[0].getDisplayOriginatingAddress();
+        if (TextUtils.isEmpty(sender)) return;
+
         StringBuilder body = new StringBuilder();
         long timestamp = msgs[0].getTimestampMillis();
-        for (SmsMessage m : msgs) {
-            body.append(m.getMessageBody());
+        for (SmsMessage message : msgs) {
+            if (message != null && message.getMessageBody() != null) {
+                body.append(message.getMessageBody());
+            }
         }
+        if (body.length() == 0) return;
 
         ContactDao contactDao = new ContactDao(context);
-        MessageDao messageDao = new MessageDao(context);
-
         Contact contact = contactDao.findByPhone(sender);
-        if (contact != null) {
-            messageDao.insert(new Message(contact.getId(), body.toString(), false, timestamp));
+        long contactId = contact != null
+                ? contact.getId()
+                : contactDao.insert(new Contact(0, sender, "", sender, null, null, null));
+        if (contactId < 0) return;
+
+        MessageDao messageDao = new MessageDao(context);
+        if (messageDao.insert(new Message(contactId, body.toString(), false, timestamp)) < 0) {
+            return;
         }
 
         Intent refresh = new Intent(MessageActivity.ACTION_SMS_RECEIVED);

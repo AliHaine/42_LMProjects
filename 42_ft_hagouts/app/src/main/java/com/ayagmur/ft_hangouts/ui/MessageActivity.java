@@ -55,7 +55,7 @@ public class MessageActivity extends BaseActivity {
         contact = contactDao.getById(contactId);
 
         if (contact != null) {
-            setTitle(contact.getFirstName() + " " + contact.getLastName());
+            setTitle(contact.getDisplayName());
         }
 
         rvMessages = findViewById(R.id.rvMessages);

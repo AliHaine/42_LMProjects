@@ -47,7 +47,8 @@ public class ContactAdapter extends RecyclerView.Adapter<ContactAdapter.ContactV
     public void onBindViewHolder(@NonNull ContactViewHolder holder, int position) {
         Contact contact = contacts.get(position);
 
-        String displayName = contact.getLastName().toUpperCase(Locale.getDefault()) + " " + contact.getFirstName();
+        String displayName = (contact.getLastName().toUpperCase(Locale.getDefault())
+                + " " + contact.getFirstName()).trim();
         holder.tvName.setText(displayName);
         holder.tvPhone.setText(contact.getPhone());
 
