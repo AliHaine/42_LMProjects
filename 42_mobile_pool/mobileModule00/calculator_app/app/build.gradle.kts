@@ -16,3 +16,7 @@ android {
         versionName = "1.0"
     }
 }
+
+dependencies {
+    implementation("com.udojava:EvalEx:2.7")
+}
