@@ -76,11 +76,11 @@ public class MainActivity extends BaseActivity {
 
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        menu.add(0, 1, 0, "Bleu");
-        menu.add(0, 2, 0, "Rose");
-        menu.add(0, 3, 0, "Vert");
-        menu.add(0, 4, 0, "Ajouter");
-        return super.onCreateOptionsMenu(menu);
+        menu.add(0, 1, 0, R.string.color_blue);
+        menu.add(0, 2, 0, R.string.color_pink);
+        menu.add(0, 3, 0, R.string.color_green);
+        menu.add(0, 4, 0, R.string.action_add);
+        return true;
     }
 
     @Override

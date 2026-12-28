@@ -28,7 +28,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:hint="SMS..."
+            android:hint="@string/hint_message"
             android:inputType="textCapSentences|textMultiLine"
             android:maxLines="4" />
 

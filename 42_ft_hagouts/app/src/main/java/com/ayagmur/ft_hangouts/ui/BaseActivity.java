@@ -10,6 +10,8 @@ import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.widget.Toast;
 
+import com.ayagmur.ft_hangouts.R;
+
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -63,7 +65,7 @@ public class BaseActivity extends Activity {
         if (startedActivities == 0 && backgroundTimestamp > 0) {
             String formatted = new SimpleDateFormat("HH:mm:ss", Locale.getDefault())
                     .format(new Date(backgroundTimestamp));
-            Toast.makeText(this, "Background since " + formatted, Toast.LENGTH_LONG).show();
+            Toast.makeText(this, getString(R.string.toast_last_background, formatted), Toast.LENGTH_LONG).show();
             backgroundTimestamp = 0;
         }
         startedActivities++;
