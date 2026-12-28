@@ -31,4 +31,6 @@
 
     <string name="error_insert_failed">Impossible d’enregistrer le contact</string>
     <string name="error_required_contact_fields">Le prénom, le nom et le numéro de téléphone sont obligatoires</string>
+    <string name="error_invalid_phone">Saisis un numéro valide.</string>
+    <string name="error_duplicate_phone">Un autre contact utilise déjà ce numéro.</string>
 </resources>

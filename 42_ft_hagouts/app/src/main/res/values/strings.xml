@@ -30,4 +30,6 @@
 
     <string name="error_insert_failed">Failed to save contact</string>
     <string name="error_required_contact_fields">First name, last name, and phone number are required</string>
+    <string name="error_invalid_phone">Enter a valid phone number.</string>
+    <string name="error_duplicate_phone">Another contact already uses this phone number.</string>
 </resources>

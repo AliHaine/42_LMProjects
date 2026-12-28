@@ -75,29 +75,22 @@ public class ContactDao {
     }
 
     public Contact findByPhone(String phone) {
-        final SQLiteDatabase readableDb = this.databaseHelper.getReadableDatabase();
+        return findByPhone(phone, -1);
+    }
 
-        if (phone == null || phone.isEmpty()) return null;
+    public Contact findByPhone(String phone, long excludedContactId) {
+        String comparablePhone = Contact.phoneForComparison(phone);
+        if (comparablePhone.isEmpty()) return null;
 
-        try (Cursor cursor = readableDb.rawQuery(
-                "SELECT * FROM " + DatabaseHelper.TABLE_CONTACTS +
-                        " WHERE " + DatabaseHelper.COL_PHONE + " = ?",
-                new String[]{phone}
-        )) {
-            if (cursor.moveToFirst())
-                return fromCursor(cursor);
-        }
-
-        String formattedPhone = phone.replace(" ", "");
-        if (formattedPhone.isEmpty()) return null;
-
+        Contact match = null;
         for (Contact contact : getAll()) {
-            String formattedContactPhone = contact.getPhone().replace(" ", "");
-            if (formattedPhone.equals(formattedContactPhone)) {
-                return contact;
+            if (contact.getId() == excludedContactId) continue;
+            if (comparablePhone.equals(Contact.phoneForComparison(contact.getPhone()))
+                    && (match == null || contact.getId() < match.getId())) {
+                match = contact;
             }
         }
-        return null;
+        return match;
     }
 
     public int delete(long id) {

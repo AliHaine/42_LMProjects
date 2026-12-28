@@ -63,8 +63,7 @@ public class BaseActivity extends Activity {
     protected void onStart() {
         super.onStart();
         if (startedActivities == 0 && backgroundTimestamp > 0) {
-            String formatted = new SimpleDateFormat("HH:mm:ss", Locale.getDefault())
-                    .format(new Date(backgroundTimestamp));
+            String formatted = new SimpleDateFormat("HH:mm:ss", Locale.getDefault()).format(new Date(backgroundTimestamp));
             Toast.makeText(this, getString(R.string.toast_last_background, formatted), Toast.LENGTH_LONG).show();
             backgroundTimestamp = 0;
         }

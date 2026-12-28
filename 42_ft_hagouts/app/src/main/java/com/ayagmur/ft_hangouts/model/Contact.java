@@ -42,6 +42,14 @@ public class Contact {
     public String getPhotoPath() { return photoPath; }
     public void setPhotoPath(String photoPath) { this.photoPath = photoPath; }
 
+    public static String phoneForComparison(String phone) {
+        return phone == null ? "" : phone.replace(" ", "").replace("-", "");
+    }
+
+    public static boolean isValidPhone(String phone) {
+        return phoneForComparison(phone).matches("\\+?[0-9]+");
+    }
+
     public String getDisplayName() {
         String full = ((firstName != null ? firstName : "") + " " + (lastName != null ? lastName : "")).trim();
         return full.isEmpty() ? (phone != null ? phone : "") : full;

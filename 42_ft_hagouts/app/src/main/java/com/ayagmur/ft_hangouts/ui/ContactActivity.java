@@ -70,6 +70,16 @@ public class ContactActivity extends BaseActivity {
                 return;
             }
 
+            if (!Contact.isValidPhone(phone)) {
+                etPhone.setError(getString(R.string.error_invalid_phone));
+                return;
+            }
+
+            if (contactDao.findByPhone(phone, contactId) != null) {
+                etPhone.setError(getString(R.string.error_duplicate_phone));
+                return;
+            }
+
             if (contactId == -1) {
                 long id = contactDao.insert(new Contact(0, firstName, lastName, phone, email, notes, photoPath));
                 if (id == -1) {
