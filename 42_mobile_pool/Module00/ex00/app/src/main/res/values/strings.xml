@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">ex00</string>
-    <string name="display_text">A basic display</string>
-    <string name="print_button">Press me</string>
+    <string name="display_text">A simple text</string>
+    <string name="print_button">Click me</string>
 </resources>
